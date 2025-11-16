@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Корзина</h1>
+      <a href="index.html" style="color:white; text-decoration:none;">⬅ Назад</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="parent"></div>
+  </section>
+
+  <script>
+    const obb = document.querySelector('.parent');
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function div1(pro) {
+      return `
+        <div class="mini">
+          <div class="img">
+            <img class="img1" src="${pro.image}" alt="${pro.text}">
+            <p class="txt">${pro.text}</p>
+            <p class="txt1">${pro.textP}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function div2(bot) {
+      obb.innerHTML = bot.map(div1).join('');
+    }
+
+    div2(cart);
+  </script>
+</body>
+</html>
